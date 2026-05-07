@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>協業ご提案書 — レコルン × 剣</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+  :root {
+    --primary: #1a1a2e;
+    --accent: #e94560;
+    --accent-light: #ff6b81;
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #2d3436;
+    --muted: #636e72;
+    --border: #e0e3e8;
+    --green: #00b894;
+    --blue: #0984e3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; font-size: 15px; }
+
+  /* ===== COVER ===== */
+  .cover {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff; padding: 90px 40px 70px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cover::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 70%, rgba(233,69,96,0.12) 0%, transparent 50%);
+  }
+  .cover * { position: relative; }
+  .cover h1 { font-size: 2.6em; font-weight: 900; letter-spacing: 0.04em; margin-bottom: 10px; }
+  .cover .sub { font-size: 1.3em; font-weight: 300; color: rgba(255,255,255,0.8); margin-bottom: 6px; }
+  .cover .tagline { font-size: 1.05em; color: var(--accent-light); font-weight: 500; margin-bottom: 32px; }
+  .cover .meta { font-size: 0.85em; color: rgba(255,255,255,0.5); line-height: 2; }
+  .cover .badge { display: inline-block; background: rgba(233,69,96,0.2); border: 1px solid rgba(233,69,96,0.4); color: var(--accent-light); padding: 5px 18px; border-radius: 30px; font-size: 0.8em; margin-top: 20px; }
+
+  /* ===== LAYOUT ===== */
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== TOC ===== */
+  .toc {
+    background: var(--card); border-radius: 14px; padding: 32px 40px; margin: -36px auto 28px;
+    position: relative; z-index: 2; box-shadow: 0 8px 30px rgba(0,0,0,0.07); max-width: 880px;
+  }
+  .toc h2 { font-size: 1.1em; color: var(--primary); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); display: inline-block; }
+  .toc ol { list-style: none; counter-reset: toc; columns: 2; column-gap: 32px; }
+  .toc li { counter-increment: toc; padding: 5px 0; font-size: 0.9em; break-inside: avoid; }
+  .toc li a { color: var(--text); text-decoration: none; display: flex; gap: 8px; }
+  .toc li a:hover { color: var(--accent); }
+  .toc li a::before { content: counter(toc, decimal-leading-zero); color: var(--accent); font-weight: 700; font-size: 0.85em; min-width: 22px; }
+
+  /* ===== SECTIONS ===== */
+  section { background: var(--card); border-radius: 14px; padding: 40px 44px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+  h2 { font-size: 1.4em; font-weight: 700; color: var(--primary); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid var(--accent); }
+  h2 .n { color: var(--accent); margin-right: 6px; }
+  h3 { font-size: 1.05em; font-weight: 700; color: var(--primary); margin: 24px 0 12px; padding-left: 12px; border-left: 3px solid var(--accent); }
+  p { margin-bottom: 12px; }
+  .muted { color: var(--muted); font-size: 0.85em; }
+
+  /* ===== CALLOUT BOXES ===== */
+  .box-red { background: #fff5f5; border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 16px 0; }
+  .box-green { background: #f0fff4; border-left: 4px solid var(--green); border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 16px 0; }
+  .box-blue { background: #f0f7ff; border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 16px 0; }
+  .box-gray { background: #f9f9fb; border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin: 16px 0; color: var(--muted); }
+  .box-label { font-size: 0.75em; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 6px; text-transform: uppercase; }
+  .box-red .box-label { color: var(--accent); }
+  .box-green .box-label { color: var(--green); }
+  .box-blue .box-label { color: var(--blue); }
+
+  /* ===== TABLES ===== */
+  .tw { overflow-x: auto; margin: 16px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+  thead th { background: var(--primary); color: #fff; padding: 12px 14px; text-align: left; font-weight: 500; white-space: nowrap; }
+  tbody td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: #fafbfc; }
+  .hl { background: #fff5f5 !important; font-weight: 500; }
+  .hl td { color: var(--accent); }
+  .r { text-align: right; font-variant-numeric: tabular-nums; }
+  .star { display: inline-block; background: var(--accent); color: #fff; font-size: 0.65em; padding: 1px 7px; border-radius: 3px; margin-left: 4px; vertical-align: middle; }
+
+  /* ===== AGENDA / LIST ===== */
+  .agenda { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+  .agenda:last-child { border-bottom: none; }
+  .agenda-n { background: var(--accent); color: #fff; font-weight: 700; min-width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85em; flex-shrink: 0; }
+  .bl { list-style: none; padding: 0; }
+  .bl li { padding: 6px 0 6px 20px; position: relative; }
+  .bl li::before { content: ''; position: absolute; left: 0; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .ml { list-style: none; padding: 0; }
+  .ml li { padding: 10px 0 10px 36px; position: relative; border-bottom: 1px solid var(--border); }
+  .ml li:last-child { border-bottom: none; }
+  .ml li::before { content: '\2713'; position: absolute; left: 0; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.75em; }
+
+  /* ===== GRID ===== */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 16px 0; }
+  .gcard { border: 2px solid var(--border); border-radius: 10px; padding: 20px; transition: border-color 0.2s; }
+  .gcard:hover { border-color: var(--accent); }
+  .gcard .gl { font-size: 0.7em; font-weight: 700; color: #fff; background: var(--accent); padding: 3px 10px; border-radius: 16px; display: inline-block; margin-bottom: 8px; }
+  .gcard h4 { font-size: 1em; margin-bottom: 6px; }
+  .gcard p { font-size: 0.88em; color: var(--muted); margin: 0; }
+
+  /* ===== TIMELINE ===== */
+  .tl { position: relative; padding-left: 28px; }
+  .tl::before { content: ''; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 14px; }
+  .tl-item::before { content: ''; position: absolute; left: -23px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--accent); }
+  .tl-d { font-weight: 700; color: var(--accent); font-size: 0.88em; }
+
+  /* ===== STATS ROW ===== */
+  .stats { display: flex; gap: 16px; margin: 16px 0; }
+  .stat { flex: 1; text-align: center; padding: 16px; border-radius: 10px; background: #f8f9fa; }
+  .stat .val { font-size: 1.6em; font-weight: 900; color: var(--accent); }
+  .stat .lbl { font-size: 0.78em; color: var(--muted); margin-top: 2px; }
+
+  /* ===== CLOSING ===== */
+  .closing {
+    background: linear-gradient(135deg, #1a1a2e, #16213e); color: #fff;
+    border-radius: 14px; padding: 44px; margin-bottom: 20px; text-align: center;
+  }
+  .closing h2 { color: #fff; border-bottom-color: var(--accent-light); }
+  .closing p { color: rgba(255,255,255,0.8); max-width: 680px; margin: 0 auto 12px; }
+  .closing .sig { margin-top: 32px; color: rgba(255,255,255,0.5); font-size: 0.9em; }
+
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    .cover { padding: 60px 20px 50px; }
+    .cover h1 { font-size: 1.8em; }
+    .cover .sub { font-size: 1em; }
+    .cover .tagline { font-size: 0.9em; }
+    .toc { padding: 24px 20px; margin: -28px 12px 20px; }
+    .toc ol { columns: 1; }
+    .wrap { padding: 0 10px; }
+    section { padding: 24px 20px; margin-bottom: 14px; border-radius: 10px; }
+    h2 { font-size: 1.2em; }
+    h3 { font-size: 0.98em; }
+    .grid2, .grid3 { grid-template-columns: 1fr; gap: 10px; }
+    .gcard { padding: 14px; }
+    .stats { flex-direction: column; gap: 8px; }
+    .stat { padding: 12px; }
+    .stat .val { font-size: 1.3em; }
+    .tw { margin: 12px -20px; border-radius: 0; border-left: none; border-right: none; }
+    table { font-size: 0.82em; }
+    thead th { padding: 10px 10px; }
+    tbody td { padding: 8px 10px; }
+    .box-red, .box-green, .box-blue { padding: 16px 18px; margin: 12px 0; }
+    .box-gray { padding: 14px 18px; }
+    .agenda { gap: 10px; padding: 10px 0; }
+    .agenda-n { min-width: 28px; height: 28px; font-size: 0.8em; }
+    .closing { padding: 32px 20px; border-radius: 10px; }
+    .closing h2 { font-size: 1.15em; }
+    .tl { padding-left: 24px; }
+  }
+  @media print { body { background: #fff; } section { box-shadow: none; border: 1px solid #eee; break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>協業ご提案書</h1>
+  <div class="sub">株式会社レコルン &times; 株式会社剣</div>
+  <div class="tagline">ショート動画「量産インフラ」の共同構築に向けて</div>
+  <div class="meta">作成：株式会社剣｜2026年5月8日</div>
+  <div class="badge">5/8 第2回MTG 議論用</div>
+</div>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#s1">背景と本書の位置付け</a></li>
+    <li><a href="#s2">本協業の全体像</a></li>
+    <li><a href="#s3">パッケージ 4プラン</a></li>
+    <li><a href="#s4">HYBRID 実装イメージ</a></li>
+    <li><a href="#s5">価格構造</a></li>
+    <li><a href="#s6">1年後の規模感</a></li>
+    <li><a href="#s7">ロードマップ</a></li>
+    <li><a href="#s8">第1弾テスト案件</a></li>
+    <li><a href="#s9">5/8 MTG 論点</a></li>
+    <li><a href="#s10">結び</a></li>
+  </ol>
+</nav>
+
+<!-- ===== 1 ===== -->
+<section id="s1">
+  <h2><span class="n">01</span> 背景と本書の位置付け</h2>
+  <p>4/27 MTGで澤野様から提示いただいた「1日撮影＋AIロケ変更で50本量産」の構想は、両社の強みが綺麗に噛み合う構造です。本書はその構想を具体化した叩き台です。</p>
+
+  <div class="box-green">
+    <div class="box-label">本日握りたい3つ</div>
+    <div class="agenda"><div class="agenda-n">A</div><div><strong>4プラン構成の妥当性</strong> — 代理店営業上ハマるか</div></div>
+    <div class="agenda"><div class="agenda-n">B</div><div><strong>価格構造</strong> — ベース＋変動費の2層構造、都度見積もり方式</div></div>
+    <div class="agenda"><div class="agenda-n">C</div><div><strong>第1弾テスト案件</strong> — 業種・本数・着手時期</div></div>
+  </div>
+
+  <div class="box-gray">
+    <strong>次回以降：</strong> オペレーション詳細（SLA等）／契約書雛形／オプション商品
+  </div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section id="s2">
+  <h2><span class="n">02</span> 本協業の全体像</h2>
+
+  <div class="box-red">
+    <div class="box-label">核心メッセージ</div>
+    <p style="margin:0; font-size: 1.05em;"><strong>貴社は「ショート動画量産インフラ」を手に入れる。</strong><br>
+    新規サービスの立ち上げではなく、<strong>既存の代理店向け商品に自由に組み合わせて提案できるインフラ</strong>です。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="gcard">
+      <h4>レコルン</h4>
+      <p>代理店取引基盤、CM級クリエイティブ品質、インフルエンサー事務所網、リスクマネジメント</p>
+    </div>
+    <div class="gcard">
+      <h4>剣</h4>
+      <p>ショート動画特化の制作力、AI動画コスト最適化、20〜30社の量産オペレーション</p>
+    </div>
+  </div>
+
+  <h3>貴社にとっての使い方</h3>
+  <ul class="bl">
+    <li>代理店に「ショート動画もまとめて回せます」と<strong>既存提案に一言添える</strong>だけ</li>
+    <li>受注確度と単価が上がる。<strong>弊社は裏方</strong>として量産を回す工場の役割</li>
+    <li>窓口は貴社に一本化。弊社はクライアント名義の表に出ない設計</li>
+  </ul>
+</section>
+
+<!-- ===== 3 ===== -->
+<section id="s3">
+  <h2><span class="n">03</span> パッケージ 4プラン</h2>
+
+  <div class="box-blue">
+    <div class="box-label">価格方針</div>
+    <p style="margin:0;">卸単価は<strong>「ベース価格 ＋ 変動費」の2層構造</strong>。ベース価格はプラン・本数で確定。変動費（撮影回数・編集仕様）は<strong>案件ごとに都度見積もり</strong>。クライアントの要件に合わせて柔軟に対応します。</p>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>プラン</th><th>撮影</th><th>AI</th><th>主な用途</th><th>卸単価レンジ（税抜）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>LIVE</strong> 実写量産</td><td>◎</td><td>△</td><td>ナショクラ／BtoB／採用</td><td class="r">¥15,000〜20,000／本</td></tr>
+        <tr class="hl"><td><strong>HYBRID</strong> 実写&times;AI <span class="star">主力</span></td><td>◎ 1日</td><td>◎</td><td>撮影回数を抑えたい先</td><td class="r">¥17,000〜22,000／本</td></tr>
+        <tr><td><strong>AI-PRO</strong> フルAI</td><td>&times;</td><td>◎</td><td>美容クリ／金融／EC</td><td class="r">¥15,000〜20,000／本</td></tr>
+        <tr><td><strong>EDIT</strong> 編集量産</td><td>&times;</td><td>△</td><td>素材切出し／CMリサイズ</td><td class="r">¥5,500〜8,000／本</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">※ レンジ下限＝ベース価格（ボリュームディスカウント適用対象）。上限は撮影・編集仕様で変動、案件ごとに見積もり。撮影実費（演者・スタジオ等）は別建て。</p>
+
+  <h3>ボリュームディスカウント（ベース価格）</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>プラン</th><th>〜29本</th><th>30本〜 <small style="font-weight:300">5%OFF</small></th><th>50本〜 <small style="font-weight:300">10%OFF</small></th><th>100本〜 <small style="font-weight:300">15%OFF</small></th></tr></thead>
+      <tbody>
+        <tr><td><strong>LIVE</strong></td><td class="r">¥15,000</td><td class="r">¥14,000</td><td class="r">¥13,000</td><td class="r">¥12,000</td></tr>
+        <tr class="hl"><td><strong>HYBRID</strong></td><td class="r">¥17,000</td><td class="r">¥15,500</td><td class="r">¥14,000</td><td class="r">¥12,500</td></tr>
+        <tr><td><strong>AI-PRO</strong></td><td class="r">¥15,000</td><td class="r">¥14,000</td><td class="r">¥13,000</td><td class="r">¥12,000</td></tr>
+        <tr><td><strong>EDIT</strong></td><td class="r">¥5,500</td><td class="r">¥5,000</td><td class="r">¥4,500</td><td class="r">¥4,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">※ 上記はベース価格。変動費（+¥0〜5,000/本）は案件仕様に応じて別途加算。</p>
+
+  <h3>HYBRIDを主力に据える理由</h3>
+  <div class="grid3">
+    <div class="gcard">
+      <h4>澤野様発案</h4>
+      <p>代理店での売りやすさが最も保証されている</p>
+    </div>
+    <div class="gcard">
+      <h4>競合不在の空白地帯</h4>
+      <p>AI感二極化の中間ゾーンを取れる唯一の商品</p>
+    </div>
+    <div class="gcard">
+      <h4>自然な役割分担</h4>
+      <p>1日撮影＋AI後処理が両社のリソースを最も自然に結合</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section id="s4">
+  <h2><span class="n">04</span> HYBRID 実装イメージ</h2>
+
+  <div class="box-blue">
+    <div class="box-label">仮想ケース</div>
+    <p style="margin:0;">大手飲料メーカー新商品ローンチ。TikTok・Reels広告50本。AI感NG（ナショクラ基準）。電通経由。</p>
+  </div>
+
+  <h3>HYBRID 50本案件の経済構造（ベースケース）</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>項目</th><th>金額</th><th>単価</th><th>備考</th></tr></thead>
+      <tbody>
+        <tr><td>クライアント支払</td><td class="r">¥2,000,000</td><td class="r">¥40,000/本</td><td>代理店請求（制作費）</td></tr>
+        <tr><td>代理店マージン 30%</td><td class="r">¥600,000</td><td class="r">¥12,000/本</td><td>代理店取り分</td></tr>
+        <tr><td>貴社受注額</td><td class="r">¥1,400,000</td><td class="r">¥28,000/本</td><td>貴社売上</td></tr>
+        <tr style="background:#fff5f5;"><td><strong>弊社卸（ベース）</strong></td><td class="r"><strong>¥700,000</strong></td><td class="r">¥14,000/本</td><td>ベース価格。変動費別途</td></tr>
+        <tr style="background:#f0fff4;"><td><strong>貴社粗利</strong></td><td class="r"><strong>¥700,000</strong></td><td class="r">¥14,000/本</td><td>ベース時 粗利率 35.0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">※ ベース価格での試算。変動費（+¥0〜5,000/本）発生時のクライアント請求への反映は貴社と都度協議。撮影実費は別建て。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="val">35%</div><div class="lbl">貴社粗利率（ベース時）</div></div>
+    <div class="stat"><div class="val">¥14,000</div><div class="lbl">貴社 1本あたり粗利</div></div>
+    <div class="stat"><div class="val">対等</div><div class="lbl">貴社粗利 = 弊社卸</div></div>
+  </div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section id="s5">
+  <h2><span class="n">05</span> 価格構造</h2>
+
+  <div class="box-red">
+    <div class="box-label">設計思想</div>
+    <p style="margin:0;">貴社の「売る力」と弊社の「作る力」は完全に対等。ベースケースで代理店マージン後の残りを<strong>貴社35% ・ 弊社35%</strong>で同等に分け合う<strong>「対等パートナー型」</strong>。</p>
+  </div>
+
+  <h3>2層構造の価格設計</h3>
+  <div class="grid2">
+    <div class="gcard">
+      <div class="gl">LAYER 1</div>
+      <h4>ベース価格</h4>
+      <p>プラン&times;本数で確定。ボリュームディスカウント適用。見積もり不要で即提案可。</p>
+    </div>
+    <div class="gcard">
+      <div class="gl">LAYER 2</div>
+      <h4>変動費</h4>
+      <p>撮影回数・編集仕様・素材条件で変動（+¥0〜5,000/本）。案件ごとに詳細見積もり。</p>
+    </div>
+  </div>
+
+  <h3>撮影実費は別建て</h3>
+  <p>クライアント請求を「制作費」と「撮影実費（演者・スタジオ等）」の<strong>2階建て</strong>に分離。HYBRID 50本なら「制作費¥2,000,000＋撮影実費¥350,000」のような構成。撮影実費は実費＋管理費10%で別途収益源。</p>
+
+  <h3>貴社のメリット</h3>
+  <ul class="ml">
+    <li>HYBRID 50本ベースで<strong>案件あたり¥700,000</strong>の粗利（弊社卸と同等）</li>
+    <li>代理店マージン30%＋貴社粗利35%の構造で<strong>代理店ネットワークでの売りやすさ担保</strong></li>
+    <li>撮影実費パススルーで<strong>別途の収益源</strong></li>
+    <li>月間案件成長に比例して粗利拡大（<strong>年間¥39M超想定</strong>）</li>
+  </ul>
+</section>
+
+<!-- ===== 6 ===== -->
+<section id="s6">
+  <h2><span class="n">06</span> 1年後の規模感</h2>
+  <p>HYBRID 60%・AI-PRO 25%・LIVE 10%・EDIT 5%、月間案件の段階的増加を想定した保守的試算です（ベース価格ベース）。</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>項目</th><th>1年累計</th><th>月平均</th></tr></thead>
+      <tbody>
+        <tr><td>代理店請求総額</td><td class="r"><strong>約 ¥111.8M</strong></td><td class="r">¥9.3M</td></tr>
+        <tr><td>貴社受注額</td><td class="r">約 ¥78.2M</td><td class="r">¥6.5M</td></tr>
+        <tr style="background:#f0fff4;"><td><strong>貴社粗利</strong></td><td class="r"><strong>約 ¥39.1M</strong></td><td class="r"><strong>¥3.3M</strong></td></tr>
+        <tr style="background:#fff5f5;"><td><strong>弊社卸受注</strong></td><td class="r"><strong>約 ¥39.1M</strong></td><td class="r"><strong>¥3.3M</strong></td></tr>
+        <tr><td>総制作本数</td><td class="r"><strong>2,970本</strong></td><td class="r">247.5本</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">※ ベース価格での保守的試算。変動費による上振れは含まず。Q4到達時は月間粗利¥5.9M超を見込み。</p>
+</section>
+
+<!-- ===== 7 ===== -->
+<section id="s7">
+  <h2><span class="n">07</span> ロードマップ</h2>
+  <div class="grid3">
+    <div class="gcard">
+      <div class="gl">PHASE 1 &mdash; 〜2ヶ月</div>
+      <h4>フロー確立</h4>
+      <p>テスト案件でオペレーション検証。成功指標＝次回受注の打診を引き出せるか</p>
+    </div>
+    <div class="gcard">
+      <div class="gl">PHASE 2 &mdash; 3〜6ヶ月</div>
+      <h4>横展開</h4>
+      <p>ケーススタディ化し代理店NW全体へ4プラン展開。月100〜200本目標</p>
+    </div>
+    <div class="gcard">
+      <div class="gl">PHASE 3 &mdash; 7ヶ月〜</div>
+      <h4>拡張</h4>
+      <p>オプション追加・新業種展開。月400本超に向けキャパ拡張</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8 ===== -->
+<section id="s8">
+  <h2><span class="n">08</span> 第1弾テスト案件</h2>
+  <p>「絶対に成功させる案件」として選定。中規模30〜50本、AI感許容度高、成果指標が明確な業種。</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>候補</th><th>プラン</th><th>本数</th><th>適合度</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td><strong>美容クリニック</strong></td><td>AI-PRO</td><td>30〜50本</td><td>◎ AI許容・ABテスト需要高・CPA成果明確</td></tr>
+        <tr><td>EC・D2C</td><td>AI-PRO + EDIT</td><td>40〜60本</td><td>○ UGC量産・CVR成果</td></tr>
+        <tr><td>不動産</td><td>HYBRID</td><td>30〜40本</td><td>○ 物件バリエーション・弊社実績あり</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>着手スケジュール</h3>
+  <div class="tl">
+    <div class="tl-item"><div class="tl-d">5/8</div>方向性決定（本日）</div>
+    <div class="tl-item"><div class="tl-d">5月中旬</div>代理店経由で案件選定・打診</div>
+    <div class="tl-item"><div class="tl-d">5月下旬</div>契約・キックオフ</div>
+    <div class="tl-item"><div class="tl-d">6月</div>本格制作（約2週間）</div>
+    <div class="tl-item"><div class="tl-d">7月初旬</div>納品・効果測定スタート</div>
+    <div class="tl-item"><div class="tl-d">8月</div>運用レビュー・ケーススタディ化</div>
+  </div>
+</section>
+
+<!-- ===== 9 ===== -->
+<section id="s9">
+  <h2><span class="n">09</span> 5/8 MTG 論点</h2>
+  <p>60分の配分：必達3論点 45〜50分、推奨論点 10〜15分。</p>
+
+  <h3>必達（当日握る）</h3>
+  <div class="agenda"><div class="agenda-n">A</div><div><strong>4プラン構成</strong> — HYBRIDを主力に据える方向で合意できるか</div></div>
+  <div class="agenda"><div class="agenda-n">B</div><div><strong>価格構造</strong> — ベース＋変動費の2層構造、案件ごと都度見積もり方式で進められるか</div></div>
+  <div class="agenda"><div class="agenda-n">C</div><div><strong>第1弾</strong> — 美容クリ AI-PRO 30〜50本、6月着手で進めてよいか</div></div>
+
+  <h3>推奨（握れたら理想）</h3>
+  <ul class="bl">
+    <li>撮影現場の主担当（貴社 or 弊社）</li>
+    <li>企画段階での弊社の関与度</li>
+    <li>契約書雛形の確認</li>
+    <li>月次定例会の設置</li>
+  </ul>
+</section>
+
+<!-- ===== 10 ===== -->
+<div class="closing">
+  <h2><span class="n">10</span> 結び</h2>
+  <p>本協業の本質は、貴社の代理店基盤に<strong>「ショート動画量産インフラ」</strong>を接続すること。既存商品に組み合わせて自由に使えるインフラとして、受注確度と案件単価の両方を引き上げます。</p>
+  <p>本日、<strong>4プラン構成・価格構造・第1弾テスト案件</strong>の3点が決まれば協業の骨格は固まり、すぐに動き出せます。</p>
+  <p style="margin-top:20px; font-style:italic; color: rgba(255,255,255,0.6); font-size:0.9em;">「パートナーとしてやる／できないものはできないと言ってほしい」— 澤野様</p>
+  <div class="sig">
+    <p>株式会社剣　代表取締役 住田隆真</p>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
